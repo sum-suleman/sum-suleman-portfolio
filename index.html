@@ -5,20 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suleman Shahzad — Developer Portfolio</title>
 <meta name="description" content="Suleman Shahzad: full-stack developer, UI/UX designer and cybersecurity enthusiast from Lahore, Pakistan.">
+<meta name="theme-color" content="#e3f0ff">
+<link rel="canonical" href="https://sum-suleman-portfolio.vercel.app/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Suleman Shahzad — Developer Portfolio">
+<meta property="og:description" content="Full-stack developer, UI/UX designer and cybersecurity enthusiast from Lahore, Pakistan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sum-suleman-portfolio.vercel.app/">
+<meta property="og:image" content="https://sum-suleman-portfolio.vercel.app/assets/codebase-chat-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Suleman Shahzad — Developer Portfolio">
+<meta name="twitter:description" content="Full-stack developer, UI/UX designer and cybersecurity enthusiast from Lahore, Pakistan.">
+<meta name="twitter:image" content="https://sum-suleman-portfolio.vercel.app/assets/codebase-chat-thumbnail.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Suleman Shahzad",
+  "jobTitle":"Full-Stack Developer, UI/UX Designer, Cybersecurity Enthusiast",
+  "url":"https://sum-suleman-portfolio.vercel.app/",
+  "sameAs":["https://github.com/sum-suleman","https://www.linkedin.com/in/suleman-shahzad-1311s","https://medium.com/@sum-suleman"],
+  "address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},
+  "affiliation":{"@type":"CollegeOrUniversity","name":"Lahore Garrison University"}
+}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="safe-cover"></div>
 <header id="nav">
   <div class="wrap nav">
-    <a class="wordmark" href="#home"><span class="avatar"><img id="avatar" alt="" src="assets/cat-logo.png"></span>SULEMAN SHAHZAD</a>
+    <a class="wordmark" href="#home"><span class="avatar"><img id="avatar" alt="" src="assets/cat-logo.png" width="36" height="36" decoding="async"></span>SULEMAN SHAHZAD</a>
     <nav class="links" id="links">
       <a href="#home" data-s="home">Home</a><a href="#about" data-s="about">About</a><a href="#projects" data-s="projects">Projects</a><a href="#skills" data-s="skills">Skills</a><a href="#journey" data-s="journey">Journey</a><a href="#events" data-s="events">Events</a><a href="#contact" data-s="contact">Contact</a>
     </nav>
     <div class="nav-actions">
       <a class="btn primary" href="#contact">Let’s Connect</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -51,7 +79,7 @@
         <div class="layer glow"></div>
         <div class="layer accent-circle"></div>
         <div class="layer outline"></div>
-        <div class="layer photo"><img id="portrait" alt="Portrait of Suleman Shahzad" src="assets/profile.jpg"></div>
+        <div class="layer photo"><img id="portrait" alt="Portrait of Suleman Shahzad" src="assets/profile.jpg" width="400" height="500" fetchpriority="high" decoding="async"></div>
       </div>
     </div>
   </div>
@@ -98,7 +126,7 @@
         <div class="tags"><span class="t">Next.js</span><span class="t">TypeScript</span><span class="t">Supabase</span><span class="t">pgvector</span><span class="t">RAG</span></div>
         <div class="pbtns"><a class="btn primary" href="#codebase-chat">View Case Study</a><a class="btn secondary" href="https://codebase-chat-seven.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a></div>
       </div>
-      <a class="thumb" href="#codebase-chat" aria-label="Open the Codebase Chat case study"><img src="assets/codebase-chat-thumbnail.jpg" alt="Codebase Chat product preview" width="1600" height="836"></a>
+      <a class="thumb" href="#codebase-chat" aria-label="Open the Codebase Chat case study"><img src="assets/codebase-chat-thumbnail.jpg" alt="Codebase Chat product preview" width="1600" height="836" loading="lazy" decoding="async"></a>
     </article>
     <div class="more" data-stagger>
       <article class="pcard hov"><div class="pimg pimg-github" aria-hidden="true"><span>GITHUB</span></div><p class="plab">MORE WORK</p><p class="ptitle2">More projects on GitHub</p><p class="cd">Explore my public repositories for more of my coding work and experiments.</p><a class="plink" href="https://github.com/sum-suleman" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a></article>
@@ -126,9 +154,9 @@
     <div class="certs">
       <p class="label reveal">CERTIFICATIONS</p>
       <div class="crow" data-stagger>
-        <a class="card cert hov" href="assets/certificates/linux-system-administration.pdf" target="_blank" rel="noopener"><img class="cert-preview" src="assets/certificates/linux-preview.png" alt="Preview of the Linux System Administration certificate"><div><b>Linux System Administration</b><span>CERTIFICATE · VIEW PDF ↗</span></div></a>
-        <a class="card cert hov" href="assets/certificates/google-cybersecurity.pdf" target="_blank" rel="noopener"><img class="cert-preview" src="assets/certificates/google-preview.png" alt="Preview of the Google Cybersecurity certificate"><div><b>Google Cybersecurity</b><span>CERTIFICATE · VIEW PDF ↗</span></div></a>
-        <a class="card cert hov" href="assets/certificates/adobe-graphic-designer.pdf" target="_blank" rel="noopener"><img class="cert-preview" src="assets/certificates/adobe-preview.png" alt="Preview of the Adobe Graphic Designer certificate"><div><b>Adobe Graphic Designer: Design that Demands Attention</b><span>CERTIFICATE · VIEW PDF ↗</span></div></a>
+        <a class="card cert hov" href="assets/certificates/linux-system-administration.pdf" target="_blank" rel="noopener"><img class="cert-preview" src="assets/certificates/linux-preview.png" alt="Preview of the Linux System Administration certificate" width="700" height="541" loading="lazy" decoding="async"><div><b>Linux System Administration</b><span>CERTIFICATE · VIEW PDF ↗</span></div></a>
+        <a class="card cert hov" href="assets/certificates/google-cybersecurity.pdf" target="_blank" rel="noopener"><img class="cert-preview" src="assets/certificates/google-preview.png" alt="Preview of the Google Cybersecurity certificate" width="700" height="541" loading="lazy" decoding="async"><div><b>Google Cybersecurity</b><span>CERTIFICATE · VIEW PDF ↗</span></div></a>
+        <a class="card cert hov" href="assets/certificates/adobe-graphic-designer.pdf" target="_blank" rel="noopener"><img class="cert-preview" src="assets/certificates/adobe-preview.png" alt="Preview of the Adobe Graphic Designer certificate" width="700" height="541" loading="lazy" decoding="async"><div><b>Adobe Graphic Designer: Design that Demands Attention</b><span>CERTIFICATE · VIEW PDF ↗</span></div></a>
       </div>
     </div>
   </div>
@@ -137,12 +165,12 @@
 <!-- JOURNEY -->
 <section id="journey" class="sec m-navy">
   <div class="wrap">
-    <div class="shead"><p class="label reveal">04 — JOURNEY</p><h2 data-split>Where I started and where I’m <span class="hl">heading</span>.</h2><p class="sub reveal" style="--d:.25s">A running timeline of study, projects, and learning. Add dates and milestones as they happen.</p></div>
+    <div class="shead"><p class="label reveal">04 — JOURNEY</p><h2 data-split>Where I started and where I’m <span class="hl">heading</span>.</h2><p class="sub reveal" style="--d:.25s">A timeline of my studies, projects, and the communities I’m part of.</p></div>
     <div class="tl">
       <div class="entry"><p class="edate">OCT 2025 – JUN 2029</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">BS Computer Science</p><p class="cd">Studying Computer Science at Lahore Garrison University while building real projects alongside coursework.</p></div></div></div>
       <div class="entry"><p class="edate">NOV 2026 – PRESENT</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">Graphics Co-Lead, GDGoC</p><p class="cd">Co-leading graphics for Google Developer Groups on Campus at Lahore Garrison University.</p></div></div></div>
-      <div class="entry"><p class="edate">COMPLETED</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">Built Codebase Chat</p><p class="cd">Designed and built an AI platform that lets developers ask questions about any codebase.</p></div></div></div>
-      <div class="entry"><p class="edate">ONGOING</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">Full-stack, UI/UX &amp; security</p><p class="cd">Exploring web development, interface design in Figma, and cybersecurity fundamentals.</p></div></div></div>
+      <div class="entry"><p class="edate">NOV 2026</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">Built Codebase Chat</p><p class="cd">Designed and built an AI platform that lets developers ask questions about any codebase.</p></div></div></div>
+      <div class="entry"><p class="edate">OCT 2025 – PRESENT</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">Full-stack, UI/UX &amp; security</p><p class="cd">Exploring web development, interface design in Figma, and cybersecurity fundamentals.</p></div></div></div>
       <div class="entry"><p class="edate">NOV 28, 2026</p><div class="rail"></div><div class="ewrap"><div class="ecard reveal right"><p class="ct">Canva World Tour Lahore</p><p class="cd">Attended a day of creative talks and demonstrations at COLABS, and met members of Lahore’s design community.</p><a class="plink" href="#events">Read the event highlights ↓</a></div></div></div>
     </div>
   </div>
@@ -153,7 +181,7 @@
   <div class="wrap">
     <div class="shead"><p class="label reveal">05 — EVENTS &amp; COMMUNITY</p><h2 data-split>Creative ideas grow when we <span class="hl">come together.</span></h2><p class="sub reveal" style="--d:.25s">Highlights and lessons from the events that bring me closer to the creative community.</p></div>
     <article class="event-feature card reveal">
-      <a class="event-photo" href="assets/events/canva-world-tour-lahore.jpg" target="_blank" rel="noopener" aria-label="View the Canva World Tour Lahore event photo"><img src="assets/events/canva-world-tour-lahore.jpg" alt="Canva World Tour Lahore sign at COLABS, with the event stage below"></a>
+      <a class="event-photo" href="assets/events/canva-world-tour-lahore.jpg" target="_blank" rel="noopener" aria-label="View the Canva World Tour Lahore event photo"><img src="assets/events/canva-world-tour-lahore.jpg" alt="Canva World Tour Lahore sign at COLABS, with the event stage below" width="1122" height="1402" loading="lazy" decoding="async"></a>
       <div class="event-story">
         <div class="event-meta"><span>LAHORE, PAKISTAN</span><span>NOVEMBER 28, 2026</span></div>
         <h3>Canva World Tour Lahore</h3>
@@ -199,8 +227,11 @@
       </div>
       <form class="form reveal right" id="form" novalidate>
         <h3>Send a message</h3>
-        <div class="f2"><div class="field"><label for="fn">NAME</label><input id="fn" placeholder="Your name" autocomplete="name"></div><div class="field"><label for="fe">EMAIL</label><input id="fe" type="email" placeholder="you@example.com" autocomplete="email"></div></div>
-        <div class="field full"><label for="fm">MESSAGE</label><textarea id="fm" placeholder="Tell me about your project or idea…"></textarea></div>
+        <div class="f2"><div class="field"><label for="fn">NAME</label><input id="fn" name="name" placeholder="Your name" autocomplete="name" required></div><div class="field"><label for="fe">EMAIL</label><input id="fe" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div></div>
+        <div class="field full"><label for="fm">MESSAGE</label><textarea id="fm" name="message" placeholder="Tell me about your project or idea…" required></textarea></div>
+        <div class="form-trap" aria-hidden="true"><label for="company_website">Leave this field empty</label><input id="company_website" name="company_website" tabindex="-1" autocomplete="off"></div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="form-fallback" id="form-fallback" hidden>If the form still doesn’t work, email me at <a href="mailto:sulemanshahzad.live@gmail.com">sulemanshahzad.live@gmail.com</a>.</p>
         <button class="btn primary" type="submit" id="send">Send Message</button>
       </form>
     </div>
@@ -221,7 +252,7 @@
         <div class="pbtns reveal" style="--d:.4s"><a class="btn primary" href="https://codebase-chat-seven.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><a class="btn secondary" href="https://github.com/sum-suleman/Codebase-Chat" target="_blank" rel="noopener">View on GitHub ↗</a></div>
       </div>
       <div class="meta reveal"><div><b>ROLE</b><span>Designer &amp; Developer</span></div><div><b>STATUS</b><span>Live</span></div><div><b>TYPE</b><span>SaaS · AI Developer Tool</span></div><div><b>TIMELINE</b><span>Nov 2026</span></div></div>
-      <a class="bigthumb reveal zoom" href="https://codebase-chat-seven.vercel.app" target="_blank" rel="noopener"><img src="assets/codebase-chat-thumbnail.jpg" alt="Codebase Chat product preview" width="1600" height="836"></a>
+      <a class="bigthumb reveal zoom" href="https://codebase-chat-seven.vercel.app" target="_blank" rel="noopener"><img src="assets/codebase-chat-thumbnail.jpg" alt="Codebase Chat product preview" width="1600" height="836" loading="lazy" decoding="async"></a>
     </div>
   </section>
   <section class="sec det m-light">
@@ -285,7 +316,7 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="wordmark" href="#home"><span class="avatar"><img alt="" src="assets/cat-logo.png"></span>SULEMAN SHAHZAD</a>
+    <a class="wordmark" href="#home"><span class="avatar"><img alt="" src="assets/cat-logo.png" width="36" height="36" loading="lazy" decoding="async"></span>SULEMAN SHAHZAD</a>
     <div class="fl"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
     <span class="copyr">© 2026 Suleman Shahzad. All rights reserved.</span>
   </div>

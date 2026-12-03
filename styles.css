@@ -91,12 +91,12 @@ header.scrolled .nav{padding-top:14px;padding-bottom:14px}
 @keyframes lineUp{from{transform:translateY(108%)}to{transform:none}}
 @keyframes visIn{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes circleIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
-.hero .rv{opacity:0}
+html.js .hero .rv{opacity:0}
 .ready .hero .rv{animation:up 1s var(--ease) both;animation-delay:var(--d,0s)}
 .ready .line>span{animation:lineUp 1.1s var(--ease) both;animation-delay:var(--d,.2s)}
-.hero .vp{opacity:0}
+html.js .hero .vp{opacity:0}
 .ready .hero .vp{animation:visIn 1.3s var(--ease) .45s both}
-.hero .accent-circle{opacity:0}
+html.js .hero .accent-circle{opacity:0}
 .ready .hero .accent-circle{animation:circleIn .9s var(--ease) 1s both,float 8s ease-in-out 1.9s infinite}
 .ready .hero .photo,.ready .hero .outline{animation:none}
 
@@ -253,18 +253,18 @@ footer{background:#e3f0ff;border-top:1px solid #c7def7}
 #main[hidden],#case[hidden]{display:none}
 
 /* ---------- scroll reveal ---------- */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.reveal.left{transform:translateX(-44px)}
-.reveal.right{transform:translateX(44px)}
-.reveal.zoom{transform:scale(.94)}
-.reveal.in{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+html.js .reveal.left{transform:translateX(-44px)}
+html.js .reveal.right{transform:translateX(44px)}
+html.js .reveal.zoom{transform:scale(.94)}
+html.js .reveal.in{opacity:1;transform:none}
 .reveal.hov{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),box-shadow .45s}
 .reveal.hov.settled,.reveal.ecard.settled{transition:transform .45s var(--ease),box-shadow .45s}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .wi{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 55ms)}
 [data-split].in .wi{transform:none}
-.label.reveal{transform:translateX(-24px)}
-.label.reveal.in{transform:none}
+html.js .label.reveal{transform:translateX(-24px)}
+html.js .label.reveal.in{transform:none}
 
 /* mobile menu */
 .menu{position:fixed;inset:0;z-index:48;background:#e3f0ff;padding:calc(96px + env(safe-area-inset-top,0px)) 24px 32px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .8s var(--ease),visibility 0s .8s;visibility:hidden}
@@ -358,7 +358,7 @@ footer{background:#e3f0ff;border-top:1px solid #c7def7}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
-  .reveal,.hero .rv,.hero .vp,.hero .accent-circle{opacity:1;transform:none}
+  html.js .reveal,.hero .rv,.hero .vp,.hero .accent-circle{opacity:1;transform:none}
   .wi,.line>span{transform:none}
   .rail::before,.rail::after{transform:none}
 }
@@ -404,3 +404,15 @@ footer{background:#e3f0ff;border-top:1px solid #c7def7}
 .pimg-github{background:linear-gradient(135deg,#102347,#1d4ed8);color:#fff;font:700 34px 'Space Grotesk',sans-serif;letter-spacing:.12em}
 .pimg-community{background:linear-gradient(135deg,#ffd43b,#ffed9a);color:#0b1f4b;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.1em}
 .plink{display:inline-block;text-decoration:none;transition:color .25s}.plink:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* Keyboard focus and accessible form feedback */
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:4px;border-radius:4px}
+.btn:focus-visible,.burger:focus-visible{outline:3px solid #075985;outline-offset:3px}
+html.js .menu:not(.open) a{pointer-events:none}
+.form-trap{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.form-status:empty,.form-fallback[hidden]{display:none}
+.form-status,.form-fallback{font:400 14px/1.6 Inter,sans-serif;color:#0b1f4b}
+.form-status.error{color:#8a1c1c}
+.form-fallback a{color:#1d4ed8;text-decoration:underline;text-underline-offset:3px}
+.skip-link{position:fixed;z-index:100;left:16px;top:12px;padding:12px 16px;border-radius:8px;background:#0b1f4b;color:#fff;transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}

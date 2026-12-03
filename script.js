@@ -1,3 +1,6 @@
+const FORM_ENDPOINT = "";
+const FORM_ACCESS_KEY = ""; // Required only when using the Web3Forms endpoint.
+
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(s,r){ return (r||document).querySelector(s); }, $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
@@ -52,18 +55,58 @@
 
   /* mobile menu */
   var burger=$('#burger'), menu=$('#menu');
-  function setMenu(o){ burger.classList.toggle('open',o); menu.classList.toggle('open',o); burger.setAttribute('aria-expanded',o); menu.setAttribute('aria-hidden',!o); document.body.style.overflow=o?'hidden':''; }
+  menu.inert=true;
+  function setMenu(open,restoreFocus){
+    burger.classList.toggle('open',open);
+    menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',String(open));
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    menu.setAttribute('aria-hidden',String(!open));
+    menu.inert=!open;
+    document.body.style.overflow=open?'hidden':'';
+    if(open){ var firstLink=menu.querySelector('a[href]'); if(firstLink) firstLink.focus(); }
+    else if(restoreFocus!==false){ burger.focus(); }
+  }
   burger.addEventListener('click',function(){ setMenu(!menu.classList.contains('open')); });
   $$('#menu a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+  document.addEventListener('keydown',function(e){
+    if(!menu.classList.contains('open')) return;
+    if(e.key==='Escape'){ e.preventDefault(); setMenu(false); return; }
+    if(e.key!=='Tab') return;
+    var focusable=Array.prototype.slice.call(menu.querySelectorAll('a[href],button:not(:disabled),[tabindex]:not([tabindex="-1"])')).filter(function(el){ return !el.hidden; });
+    if(!focusable.length) return;
+    var first=focusable[0], last=focusable[focusable.length-1];
+    if(e.shiftKey && (document.activeElement===first || !menu.contains(document.activeElement))){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (document.activeElement===last || !menu.contains(document.activeElement))){ e.preventDefault(); first.focus(); }
+  });
 
-  /* contact form -> mailto */
-  $('#form').addEventListener('submit',function(e){
+  /* Contact form: provider endpoint when configured, otherwise mailto. */
+  var form=$('#form'), status=$('#form-status'), fallback=$('#form-fallback'), send=$('#send');
+  function showFormMessage(message,isError){ status.textContent=message; status.classList.toggle('error',!!isError); fallback.hidden=!isError; }
+  form.addEventListener('submit',async function(e){
     e.preventDefault();
-    var n=$('#fn').value.trim(), m=$('#fe').value.trim(), msg=$('#fm').value.trim(); var btn=$('#send');
-    if(!n||!m||!msg){ btn.textContent='Please fill in all fields'; setTimeout(function(){ btn.textContent='Send Message'; },2000); return; }
+    showFormMessage('',false);
+    var n=$('#fn').value.trim(), m=$('#fe').value.trim(), msg=$('#fm').value.trim();
+    var emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if(!n||!m||!msg){ showFormMessage('Please complete your name, email, and message.',true); return; }
+    if(!emailPattern.test(m)){ $('#fe').focus(); showFormMessage('Please enter a valid email address.',true); return; }
+    if($('#company_website').value.trim()){ showFormMessage('Message sent. Thank you!',false); form.reset(); return; }
+    if(FORM_ENDPOINT){
+      var payload={name:n,email:m,message:msg};
+      if(FORM_ACCESS_KEY) payload.access_key=FORM_ACCESS_KEY;
+      send.disabled=true; send.textContent='Sending…';
+      try{
+        var response=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+        var result=await response.json().catch(function(){ return {}; });
+        if(!response.ok || result.success===false) throw new Error('Submission failed');
+        form.reset(); showFormMessage('Message sent. Thank you!',false);
+      }catch(err){ showFormMessage('Sorry, your message could not be sent right now.',true); }
+      finally{ send.disabled=false; send.textContent='Send Message'; }
+      return;
+    }
     var body='Hi Suleman,\n\n'+msg+'\n\n— '+n+' ('+m+')';
+    showFormMessage('Your email app should open with your message. If it doesn’t, use the email link below.',false);
     window.location.href='mailto:sulemanshahzad.live@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(body);
-    btn.textContent='Opening your email app…'; setTimeout(function(){ btn.textContent='Send Message'; },2600);
   });
 
   /* routing: main page vs case study (plain #name hashes) */
@@ -71,13 +114,17 @@
   function route(first){
     var h=location.hash.replace('#','');
     if(h==='codebase-chat'){
-      main.hidden=true; cs.hidden=false; cs.classList.remove('view-in'); void cs.offsetWidth; cs.classList.add('view-in'); window.scrollTo(0,0);
+      document.title="Codebase Chat Case Study | Suleman Shahzad";
+      main.hidden=true; cs.hidden=false;
+      $$('.reveal,[data-split],.entry',cs).forEach(function(el){ io.unobserve(el); io.observe(el); });
+      cs.classList.remove('view-in'); void cs.offsetWidth; cs.classList.add('view-in'); window.scrollTo(0,0);
       $$('#links a').forEach(function(a){ a.classList.remove('active'); });
     } else {
+      document.title="Suleman Shahzad — Developer Portfolio";
       var was=!cs.hidden; cs.hidden=true; main.hidden=false;
       if(was){ main.classList.remove('view-in'); void main.offsetWidth; main.classList.add('view-in'); }
       var el=h&&document.getElementById(h);
-      if(el){ setTimeout(function(){ el.scrollIntoView({behavior:(was||first)?'auto':'smooth'}); },was?30:0); }
+      if(el){ setTimeout(function(){ el.scrollIntoView({behavior:(reduce||was||first)?'auto':'smooth'}); },was?30:0); }
       else if(was||!first){ window.scrollTo(0,0); }
     }
     setTimeout(onScroll,60);

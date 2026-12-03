@@ -1,84 +1,71 @@
 # Suleman Shahzad Portfolio
 
-A responsive personal portfolio built with plain HTML, CSS, and JavaScript from the supplied Figma implementation. It includes a project case study, skills and education, certifications, an events section, and contact information.
+A personal portfolio for my work in full stack development, UI/UX design, and cybersecurity.
+
+**Live site:** <https://sum-suleman-portfolio.vercel.app>
+
+## Sections
+
+- Home and social profiles
+- About and skills
+- Projects and the Codebase Chat case study
+- Certifications with PDF previews
+- Journey and Events & Community
+- Contact form
+
+## Built with
+
+Plain HTML, CSS, and JavaScript, hosted on Vercel as a static site. Google Fonts provides Inter, JetBrains Mono, and Space Grotesk. There is no framework, package manager, or build step.
 
 ## Project structure
 
 ```text
 .
-├── index.html                  # Portfolio and Codebase Chat case study markup
-├── styles.css                  # Layout, colors, responsive styles, and animations
-├── script.js                   # Navigation, reveal effects, case study routing, and form behavior
-├── assets/
-│   ├── profile.jpg             # Profile photo
-│   ├── cat-logo.png            # Header and footer avatar
-│   ├── codebase-chat-thumbnail.jpg
-│   ├── certificates/
-│   │   ├── adobe-graphic-designer.pdf
-│   │   ├── adobe-preview.png
-│   │   ├── google-cybersecurity.pdf
-│   │   ├── google-preview.png
-│   │   ├── linux-system-administration.pdf
-│   │   └── linux-preview.png
-│   └── events/
-│       └── canva-world-tour-lahore.jpg
-└── README.md
+├── index.html
+├── styles.css
+├── script.js
+├── vercel.json
+├── robots.txt
+├── sitemap.xml
+├── favicon.ico
+├── favicon-32.png
+├── apple-touch-icon.png
+└── assets/
+    ├── cat-logo.png
+    ├── profile.jpg
+    ├── codebase-chat-thumbnail.jpg
+    ├── certificates/
+    │   ├── adobe-graphic-designer.pdf and preview
+    │   ├── google-cybersecurity.pdf and preview
+    │   └── linux-system-administration.pdf and preview
+    └── events/
+        └── canva-world-tour-lahore.jpg
 ```
 
 ## Run locally
 
-No dependencies or build step are needed. From the project folder, run:
+From this directory, run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. You can also open `index.html` directly, though a local server is closer to how the deployed site behaves.
-
-## Push to GitHub
-
-1. Create an empty repository on GitHub. Do not add a README or license there, since this project already has a README.
-2. Open a terminal in this project folder and run:
-
-```sh
-git init
-git branch -M main
-git add index.html styles.css script.js assets README.md .gitignore
-git commit -m "Add portfolio website"
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with the GitHub account and repository name. If Git is already initialized or a remote already exists, keep the existing setup and use `git add`, `git commit`, and `git push` for your changes instead of repeating the initialization commands.
+Then open <http://localhost:8000>.
 
 ## Deploy on Vercel
 
-This is a static site, so Vercel serves the files directly without a build command.
+Import this repository into Vercel and use the repository root as the project root. Choose the **Other** framework preset, leave the build command empty, and set the output directory to `.`. Vercel serves the static files directly. Connect the Git repository to get preview deployments for changes and production deployments from the configured production branch.
 
-1. Sign in to Vercel and choose **Add New → Project**.
-2. Import the GitHub repository. Authorize access to that repository if Vercel asks.
-3. Set the **Root Directory** to `./` if prompted.
-4. Set **Framework Preset** to **Other**.
-5. Leave the **Build Command** blank. Set the **Output Directory** to `.` if it is not detected automatically.
-6. Deploy. Vercel will provide a preview URL; use **Promote to Production** if the first deployment is only a preview.
+`vercel.json` sets security response headers and long lived immutable caching for files under `assets/`. Update the cache policy if you replace an asset while keeping the same filename. The site also includes a canonical URL, social preview metadata, a Person schema, `robots.txt`, and `sitemap.xml` for the live domain.
 
-After GitHub is connected to Vercel, pushes to the configured production branch create production deployments. Other branches and pull requests can receive preview deployments. See Vercel’s current guides for [static build settings](https://vercel.com/docs/builds) and [Git deployments](https://vercel.com/docs/git).
+## Contact form setup
 
-## Page behavior
+The form validates its fields in the browser and includes a hidden honeypot field. By default, it opens the visitor’s email application with a prepared message.
 
-- The portfolio is shown at `/`; the Codebase Chat case study uses the `#codebase-chat` hash route.
-- Navigation links scroll between the Home, About, Projects, Skills, Journey, Events, and Contact sections.
-- The page includes animated entrances, scroll reveals, hover movement, a mobile menu, and reduced-motion support.
-- Certificate cards open their PDF files in a new tab and display first-page previews.
-- The contact form opens the visitor’s email app with a prepared message. It has no server-side submission endpoint.
-- The CV link currently opens an email request. Add a CV file and update the link in `index.html` if you want direct downloads.
+To send messages through a form provider, create a form with Formspree or Web3Forms, then set `FORM_ENDPOINT` at the top of `script.js` to that form’s submission endpoint. For Web3Forms, also set `FORM_ACCESS_KEY` to the access key from the provider. Leave these values empty to keep the email application behavior. The Vercel Content Security Policy permits connections to `formspree.io` and `api.web3forms.com`.
 
-## Before publishing
+## Editing content
 
-- Review your contact details, external links, event copy, project information, and certificate files.
-- Keep the certificate PDFs in `assets/certificates/` if you want visitors to open them. Files in this directory are public on the deployed website.
-- The site loads its typefaces from Google Fonts, so the custom fonts require an internet connection. System fonts are used as fallbacks.
+Edit page text, links, and metadata in `index.html`; styles, breakpoints, and motion in `styles.css`; and interactions in `script.js`. Keep local files inside `assets/` and use their relative paths. The CV link currently requests the CV by email. Add `assets/Suleman-Shahzad-CV.pdf` to enable direct download; the markup can then be switched to a download link.
 
-## Updating content
-
-Edit portfolio text and links in `index.html`, visual styles and breakpoints in `styles.css`, and interactions in `script.js`. Keep image and PDF paths relative to the project root and preserve the `assets/` folder structure.
+Certificate PDFs and images in `assets/` are public on the deployed site.
